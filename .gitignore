@@ -1,0 +1,57 @@
+# === secrets / local config ===
+.env
+.env.local
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# === NOADS black-board outputs (keep the directories via .gitkeep) ===
+python/analysis/*
+!python/analysis/.gitkeep
+python/charts/*
+!python/charts/.gitkeep
+python/code/*
+!python/code/.gitkeep
+python/reports/*
+!python/reports/.gitkeep
+python/_raw/*
+!python/_raw/.gitkeep
+python/complete_analysis/*
+!python/complete_analysis/.gitkeep
+
+# stray code.py from execute_code tool when agent passes a bare filename
+python/code.py
+
+# logs
+*.log
+
+# === personal dev notes — not for public repo ===
+/bug.md
+/plan.md
+/business-layer.md
+/frontend-pages.md
+
+# === local sample data copies (keep the canonical sample_data.csv) ===
+python/data_storage/*__sample_data.csv
+
+# === stray chart outputs at python/ root (proper outputs go under python/charts/) ===
+python/sample_data_*.png
+python/user_order_freq.png
+
+# === future layers (placeholder) ===
+# backend/target/ , backend/.mvn/
+# frontend/node_modules/ , frontend/dist/

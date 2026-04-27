@@ -1,0 +1,22 @@
+model:
+  provider: qwen
+  name: qwen-plus
+  temperature: 0.3
+  max_iterations: 10
+
+tools:
+  - read_document
+  - execute_code
+  - write_file
+  - list_directory
+
+mcp:
+  servers: null
+
+can_call_agents: []
+
+output_contract:
+  write_scope: analysis
+
+rules:
+  - _shared/rules.md

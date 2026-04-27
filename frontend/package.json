@@ -1,0 +1,32 @@
+{
+  "name": "noads-frontend",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "description": "NOADS Vue 3 frontend — Phase 4 (browser layer over the Spring Boot gateway).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview",
+    "type-check": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0",
+    "pinia": "^2.3.1",
+    "element-plus": "^2.9.5",
+    "@element-plus/icons-vue": "^2.3.1",
+    "axios": "^1.7.9",
+    "markdown-it": "^14.1.0",
+    "markdown-it-anchor": "^9.2.0",
+    "highlight.js": "^11.11.1"
+  },
+  "devDependencies": {
+    "vite": "^5.4.14",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "^5.7.3",
+    "vue-tsc": "^2.2.0",
+    "@types/node": "^22.10.7",
+    "@types/markdown-it": "^14.1.2"
+  }
+}

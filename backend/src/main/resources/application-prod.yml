@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: ${NOADS_DB_URL:jdbc:postgresql://localhost:5432/noads}
+    username: ${NOADS_DB_USER:noads}
+    password: ${NOADS_DB_PASSWORD:noads}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 8
+      minimum-idle: 2
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      # In prod, schema lives in a real migration tool (Flyway / Liquibase).
+      # `validate` here forces a startup mismatch instead of silent drift.
+      ddl-auto: validate

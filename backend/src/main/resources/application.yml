@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: noads-backend
+  profiles:
+    active: dev
+  servlet:
+    multipart:
+      # Per plan §13: large data is out of MVP scope. 100MB still leaves slack
+      # for the typical "few hundred MB feels too big" CSV.
+      max-file-size: 100MB
+      max-request-size: 110MB
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: Asia/Shanghai
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+logging:
+  level:
+    root: INFO
+    com.noads: DEBUG
+    org.springframework.security: INFO
+
+# NOADS-specific configuration. All paths are absolute or resolved against
+# `noads.storage.root` so Spring Boot owns the filesystem layout, not Python.
+noads:
+  storage:
+    # Where uploaded datasets and per-session output trees live. Mirrors the
+    # python/ directory at MVP for convenience; production should point at a
+    # dedicated volume.
+    root: ${NOADS_STORAGE_ROOT:./storage}
+    datasets-subdir: datasets
+    sessions-subdir: sessions
+  python:
+    base-url: ${NOADS_PYTHON_URL:http://127.0.0.1:8001}
+    # How long Spring Boot waits for a Python REST response before failing
+    # the call. The SSE stream itself is unbounded.
+    timeout-seconds: 30
+  hil:
+    # Wall-clock seconds a Session may sit in WAITING_HIL before we mark it
+    # TIMEOUT. 0 disables the timeout (MVP default per business-layer §9.1).
+    timeout-seconds: 0
+  security:
+    jwt:
+      # MVP keeps a single dev key. Set NOADS_JWT_SECRET in production.
+      secret: ${NOADS_JWT_SECRET:noads-dev-secret-please-change-in-production-environment-32}
+      issuer: noads
+      ttl-minutes: 720
+    # MVP single-user flag — when true, all requests resolve to user_id=1
+    # without checking JWT (per plan §14 决策3 选项A). Flip to false to
+    # turn on actual login/registration.
+    single-user: ${NOADS_SINGLE_USER:true}
+    default-username: default

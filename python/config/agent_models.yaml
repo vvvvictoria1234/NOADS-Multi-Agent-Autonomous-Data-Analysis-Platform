@@ -1,0 +1,23 @@
+# Global agent model defaults. Per-agent config.yaml takes precedence.
+# Kept here to satisfy src/config.py bootstrapping; Milestone 3+ will expand it.
+agents:
+  analyst:
+    provider: qwen
+    model_config:
+      name: qwen-plus
+      temperature: 0.3
+  visualizer:
+    provider: qwen
+    model_config:
+      name: qwen-plus
+      temperature: 0.2
+  coder:
+    provider: qwen
+    model_config:
+      name: qwen-max
+      temperature: 0.1
+  writer:
+    provider: qwen
+    model_config:
+      name: qwen-plus
+      temperature: 0.4

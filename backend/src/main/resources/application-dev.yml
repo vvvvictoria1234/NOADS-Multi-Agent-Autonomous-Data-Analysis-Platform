@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    # SQLite file lives next to the runnable jar / project root. Switch to the
+    # `prod` profile (PostgreSQL) for any non-developer deployment.
+    url: jdbc:sqlite:${NOADS_DB_PATH:./noads-dev.db}
+    driver-class-name: org.sqlite.JDBC
+    # SQLite enforces a single writer; keep the pool tiny.
+    hikari:
+      maximum-pool-size: 1
+      minimum-idle: 1
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        show_sql: false

@@ -1,0 +1,196 @@
+/* Global resets + NOADS palette (frontend-pages.md §4). */
+
+:root {
+  --noads-bg: #faf9f5;
+  --noads-bg-soft: #f3f1ea;
+  --noads-fg: #2c2c2a;
+  --noads-fg-soft: #5f5e5a;
+  --noads-fg-muted: #8b8a85;
+  --noads-border: #e6e4dc;
+  --noads-border-strong: #d6d3c7;
+
+  /* Semantic */
+  --noads-amber: #ef9f27;
+  --noads-amber-bg: #faeeda;
+  --noads-green: #639922;
+  --noads-green-bg: #eaf3de;
+  --noads-red: #e24b4a;
+  --noads-red-bg: #fcebeb;
+  --noads-blue: #378add;
+  --noads-blue-bg: #e6f1fb;
+
+  /* Domain */
+  --noads-purple: #7f77dd;
+  --noads-cyan: #1d9e75;
+  --noads-coral: #d85a30;
+  --noads-pink: #d4537e;
+
+  /* Sizing */
+  --noads-radius-sm: 6px;
+  --noads-radius: 12px;
+  --noads-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  /* Override Element Plus primary so theme matches */
+  --el-color-primary: #2c2c2a;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--noads-bg);
+  color: var(--noads-fg);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--noads-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', Menlo, Consolas, monospace;
+}
+
+/* Page utility classes */
+
+.page {
+  padding: 24px 32px;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--noads-fg);
+  margin: 0 0 4px;
+}
+
+.section-subtitle {
+  font-size: 12px;
+  color: var(--noads-fg-soft);
+  margin: 0 0 24px;
+}
+
+.card {
+  background: #fff;
+  border: 0.5px solid var(--noads-border);
+  border-radius: var(--noads-radius);
+  padding: 16px;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+
+.card:hover {
+  background: #fdfcf9;
+}
+
+.card-clickable {
+  cursor: pointer;
+}
+
+.card-clickable:hover {
+  border-color: var(--noads-border-strong);
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 200ms ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* SSE log block tweaks */
+.event-log {
+  font-family: 'JetBrains Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  background: #fbfaf6;
+  border: 0.5px solid var(--noads-border);
+  border-radius: var(--noads-radius-sm);
+  padding: 12px 14px;
+  max-height: 360px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* Markdown body */
+.md-body {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--noads-fg);
+}
+
+.md-body h1,
+.md-body h2,
+.md-body h3 {
+  font-weight: 500;
+  margin: 1.3em 0 0.5em;
+}
+
+.md-body code {
+  font-family: 'JetBrains Mono', Menlo, Consolas, monospace;
+  background: var(--noads-bg-soft);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+
+.md-body pre {
+  background: #1f1f1c;
+  color: #f1eee6;
+  padding: 14px 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.md-body pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.md-body table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.md-body table th,
+.md-body table td {
+  border: 0.5px solid var(--noads-border);
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.md-body img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+.md-body blockquote {
+  border-left: 3px solid var(--noads-border-strong);
+  padding-left: 12px;
+  color: var(--noads-fg-soft);
+  margin: 1em 0;
+}

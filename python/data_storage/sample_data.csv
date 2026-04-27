@@ -1,0 +1,13 @@
+order_id,user_id,product,category,quantity,unit_price,order_date,region
+1001,U001,机械键盘,peripherals,1,489.00,2026-03-01,east
+1002,U002,无线鼠标,peripherals,2,129.00,2026-03-01,south
+1003,U001,显示器,monitor,1,1899.00,2026-03-02,east
+1004,U003,耳机,audio,1,599.00,2026-03-02,north
+1005,U004,机械键盘,peripherals,1,489.00,2026-03-03,west
+1006,U002,电竞椅,furniture,1,1299.00,2026-03-04,south
+1007,U005,显示器,monitor,2,1899.00,2026-03-04,east
+1008,U003,鼠标垫,peripherals,3,59.00,2026-03-05,north
+1009,U006,耳机,audio,1,599.00,2026-03-05,south
+1010,U001,无线鼠标,peripherals,1,129.00,2026-03-06,east
+1011,U007,显示器,monitor,1,1899.00,2026-03-07,west
+1012,U002,机械键盘,peripherals,1,489.00,2026-03-08,south

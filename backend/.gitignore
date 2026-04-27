@@ -1,0 +1,14 @@
+target/
+*.iml
+.idea/
+.vscode/
+*.log
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+storage/
+HELP.md
+.classpath
+.project
+.settings/

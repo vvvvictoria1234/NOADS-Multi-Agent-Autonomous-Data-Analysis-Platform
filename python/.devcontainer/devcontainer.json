@@ -1,0 +1,35 @@
+{
+  "name": "noads-py311",
+  "build": {
+    "context": "..",
+    "dockerfile": "Dockerfile"
+  },
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+
+  "containerEnv": {
+    "WORKING_DIRECTORY": "/workspace",
+    "CONFIG_DIRECTORY": "config",
+    "PYTHONIOENCODING": "utf-8"
+  },
+
+  "remoteEnv": {
+    "DASHSCOPE_API_KEY": "${localEnv:DASHSCOPE_API_KEY}"
+  },
+
+  "postCreateCommand": "pip install --no-cache-dir -r requirements.txt",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      }
+    }
+  }
+}
